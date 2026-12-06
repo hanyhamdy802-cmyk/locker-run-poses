@@ -1,8 +1,8 @@
-import * as THREE from './three.module.0a3368c165.js';
-import { GLTFLoader } from './GLTFLoader.064b1b357c.js';
-import { RoundedBoxGeometry } from './RoundedBoxGeometry.a1f92a5b8c.js';
-import { buildRider } from './rider.549ac256e8.js';
-import { createBoard } from './board.c11c09b4c1.js';
+import * as THREE from './three.module.js';
+import { GLTFLoader } from './GLTFLoader.js';
+import { RoundedBoxGeometry } from './RoundedBoxGeometry.js';
+import { buildRider } from './rider.js';
+import { createBoard } from './board.js';
 
 const $ = s => document.querySelector(s);
 const Q = new URLSearchParams(location.search);

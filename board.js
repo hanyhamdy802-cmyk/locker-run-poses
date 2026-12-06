@@ -1,7 +1,7 @@
 // LOCKER RUN - skateboard prop. ES module, only import is 'three'.
 // Contract: deck TOP surface at local y=0, long axis Z (nose -Z, tail +Z),
 // length 0.80, width 0.20, thickness 0.011, ~0.105 below deck incl. wheels.
-import * as THREE from './three.module.0a3368c165.js';
+import * as THREE from './three.module.js';
 
 const L = 0.8, HW = 0.1, T = 0.011, GRIP_T = 0.0025;
 const NZ = 56, NX = 12;
