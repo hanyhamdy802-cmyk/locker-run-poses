@@ -62,6 +62,12 @@ function fitCam() {
   R.model.updateMatrixWorld(true);
   const _fb = new THREE.Box3();
   for (const nm of FOCUS_BONES) { const b = R.bones[nm]; if (b) _fb.expandByPoint(b.getWorldPosition(new THREE.Vector3())); }
+  // the mesh reaches past the bones (hair, fingers, sneakers): pad around those joints
+  const pad3 = (b, r) => { if (!b) return; const p = b.getWorldPosition(new THREE.Vector3()); _fb.expandByPoint(p.clone().addScalar(r)); _fb.expandByPoint(p.clone().addScalar(-r)); };
+  pad3(R.bones.Head, 0.19);
+  pad3(R.bones.LeftHand, 0.09); pad3(R.bones.RightHand, 0.09);
+  pad3(R.bones.LeftFoot, 0.10); pad3(R.bones.RightFoot, 0.10);
+  pad3(R.bones.LeftToeBase, 0.10); pad3(R.bones.RightToeBase, 0.10);
   const ext = new THREE.Vector3(0.24, 0.14, 0.84).multiplyScalar(0.5);
   for (let i = 0; i < 8; i++) {
     _fb.expandByPoint(new THREE.Vector3((i & 1 ? 1 : -1) * ext.x, (i & 2 ? 1 : -1) * ext.y, (i & 4 ? 1 : -1) * ext.z)
@@ -75,10 +81,15 @@ function fitCam() {
   const tf = Math.tan(19 * Math.PI / 180);
   // usable band: top 5% margin, bottom stops above the button row (28% + 2%)
   const dH = (halfH / 0.67) / tf;
-  const dW = (halfW / 0.92) / (tf * Math.max(camera.aspect, 0.4));
+  const dW = (halfW / 0.94) / (tf * Math.max(camera.aspect, 0.4));
   cam.dist = Math.min(12, Math.max(3.0, Math.max(dH, dW)));
   const hVis = cam.dist * tf;
-  camFocus.set(c.x, c.y - hVis * 0.23, c.z);
+  // vertical placement: lowest point at 70% of the frame height, but never let the top
+  // of the subject rise above 9% (the pose title sits there)
+  let fy = _fb.min.y + 0.4 * hVis;
+  const boxH = _fb.max.y - _fb.min.y;
+  if (boxH > 1.22 * hVis) fy = _fb.max.y - 0.82 * hVis;
+  camFocus.set(c.x, fy, c.z);
   const _dbg = {};
   for (const nm of FOCUS_BONES) { const b = R.bones[nm]; _dbg[nm] = b ? +b.getWorldPosition(new THREE.Vector3()).y.toFixed(2) : 'MISSING'; }
   window.__fit = { min: _fb.min.toArray().map(v=>+v.toFixed(2)), max: _fb.max.toArray().map(v=>+v.toFixed(2)), dist: +cam.dist.toFixed(2), cy: +c.y.toFixed(2), halfH: +halfH.toFixed(2), halfW: +halfW.toFixed(2), focus: camFocus.toArray().map(v => +v.toFixed(2)), aspect: +camera.aspect.toFixed(3), bones: _dbg };
