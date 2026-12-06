@@ -141,7 +141,7 @@ function mkBtn(parent, id, en, ar, fn) {
 function setPose(n) {
   if (!R || !R.setPose(n)) return false;
   poseName = n;
-  fitCam();
+  fitCam(); applyView();
   for (const k of ORDER) if (btns[k]) btns[k].classList.toggle('on', k === n);
   $('#pn').textContent = NAMES[n][0]; $('#pa').textContent = NAMES[n][1];
   window.__pose = n; return true;
@@ -149,8 +149,19 @@ function setPose(n) {
 let auto = false, autoT = 0;
 ORDER.forEach(n => mkBtn(ui, n, NAMES[n][0], NAMES[n][1], () => { auto = false; if (btns.auto) btns.auto.classList.remove('on'); setPose(n); }));
 mkBtn(ui, 'auto', 'Auto', 'تلقائي', () => { auto = !auto; autoT = 0; btns.auto.classList.toggle('on', auto); if (auto) setPose(ORDER[0]); });
-const VIEWS = { Front: [118, 7], '3/4': [72, 9], Side: [34, 5], Back: [-62, 8], Low: [90, -3] };
-for (const [n, ae] of Object.entries(VIEWS)) mkBtn(views, 'v' + n, n, '', () => { cam.az = ae[0] * Math.PI / 180; cam.el = ae[1] * Math.PI / 180; autoOrbit = false; });
+const VIEWS = { Front: [118, 7], '3/4': [72, 9], Side: [34, 5], Back: [-62, 8], Low: [90, -3], Game: [-62, 23] };
+// Game copies the in-game camera exactly: 23 deg above the rider, 7.5 m back, 70 deg vertical FOV.
+const VIEW_LOCK = { Game: { dist: 7.5, fov: 70 } };
+let activeView = null;
+function applyView() {
+  const lk = activeView && VIEW_LOCK[activeView];
+  if (lk) { cam.dist = lk.dist; camera.fov = lk.fov; } else { camera.fov = 38; }
+  camera.updateProjectionMatrix();
+}
+for (const [n, ae] of Object.entries(VIEWS)) mkBtn(views, 'v' + n, n, '', () => {
+  cam.az = ae[0] * Math.PI / 180; cam.el = ae[1] * Math.PI / 180; autoOrbit = false;
+  activeView = n; fitCam(); applyView(); placeCam(); renderer.render(scene, camera);
+});
 mkBtn(views, 'orbit', 'Spin', 'دوران', () => { autoOrbit = !autoOrbit; btns.orbit.classList.toggle('on', autoOrbit); });
 
 let last = performance.now(), simT = 0, gridOff = 0;
