@@ -13,9 +13,9 @@
 //   3. the ankle target follows from that sole plane and the leg is solved with
 //      closed-form two-bone IK, so the shoe stays welded to the shin.  Nothing is
 //      translated after the fact and no local/world unit conversion is involved.
-import * as THREE from './three.module.js';
-import { POSES } from './poses.js';
-import { deckTopY, deckHalfWidth, DECK } from './board.js';
+import * as THREE from './three.module.0a3368c165.js';
+import { POSES } from './poses.6e1f2aec12.js';
+import { deckTopY, deckHalfWidth, DECK } from './board.8df8be3d0d.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const rad = d => d * Math.PI / 180;
