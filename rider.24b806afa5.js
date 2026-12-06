@@ -14,8 +14,8 @@
 //      closed-form two-bone IK, so the shoe stays welded to the shin.  Nothing is
 //      translated after the fact and no local/world unit conversion is involved.
 import * as THREE from './three.module.0a3368c165.js';
-import { POSES } from './poses.6e1f2aec12.js';
-import { deckTopY, deckHalfWidth, DECK } from './board.8df8be3d0d.js';
+import { POSES } from './poses.b4b8e76dff.js';
+import { deckTopY, deckHalfWidth, DECK } from './board.c11c09b4c1.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const rad = d => d * Math.PI / 180;
@@ -417,7 +417,8 @@ export function buildRider(gltf, opts = {}) {
       for (const side of ['L', 'R']) {
         const t = P.hands[side === 'L' ? 'l' : 'r'];
         if (!t) continue;
-        const pole = V(side === 'L' ? 0.8 : -0.8, -0.4, 0.3);
+        const hp = P.handPole && P.handPole[side === 'L' ? 'l' : 'r'];
+        const pole = hp ? V(...hp) : V(side === 'L' ? 0.8 : -0.8, -0.4, 0.3);
         ik2(side === 'L' ? 'LeftArm' : 'RightArm', side === 'L' ? 'LeftForeArm' : 'RightForeArm',
           side === 'L' ? lUpArm : rUpArm, side === 'L' ? lForeArm : rForeArm, V(...t), pole);
       }
