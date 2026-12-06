@@ -1,7 +1,7 @@
 import * as THREE from './three.module.0a3368c165.js';
 import { GLTFLoader } from './GLTFLoader.064b1b357c.js';
 import { RoundedBoxGeometry } from './RoundedBoxGeometry.a1f92a5b8c.js';
-import { buildRider } from './rider.24b806afa5.js';
+import { buildRider } from './rider.549ac256e8.js';
 import { createBoard } from './board.c11c09b4c1.js';
 
 const $ = s => document.querySelector(s);

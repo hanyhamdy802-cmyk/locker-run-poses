@@ -70,15 +70,15 @@ export const POSES = {
   // face down, head up, weight on both hands, both legs trailing back along the
   // floor with both shoes flat on it, board flat and clear of the hands
   crash: {
-    hip: [0.02, 0.17, 0.02], torso: [110, 88, 10], head: [-14, -60, 0],
+    hip: [0.02, 0.155, 0.02], torso: [110, 88, 10], head: [-14, -60, 0],
     spine: [[0, 0, 6], [0, 0, 5], [0, 0, 4]],
     feet: {
-      L: { surf: 'free', ank: [-0.79, 0.065, -0.19], sole: [272, -8, 100], pole: [0, -1, 0] },
-      R: { surf: 'free', ank: [-0.77, 0.065, 0.17], sole: [272, -8, 78], pole: [0, -1, 0] }
+      L: { surf: 'free', ank: [-0.80, 0.175, -0.19], sole: [272, -40, 0], pole: [0, -1, 0] },
+      R: { surf: 'free', ank: [-0.78, 0.175, 0.17], sole: [272, -40, 0], pole: [0, -1, 0] }
     },
     hands: { l: [0.40, 0.05, -0.66], r: [0.38, 0.05, 0.62] },
     handPole: { l: [0, 0.2, -1], r: [0, 0.2, 1] },
-    board: { p: [-0.15, 0, -0.62], yaw: 88 }
+    board: { p: [-0.15, 0, -0.74], yaw: 88 }
   },
   // rear knee on the floor with shin and thigh showing, front foot planted flat,
   // right hand pressing the grip tape, board beside him and ahead, not under him

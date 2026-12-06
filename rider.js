@@ -14,7 +14,7 @@
 //      closed-form two-bone IK, so the shoe stays welded to the shin.  Nothing is
 //      translated after the fact and no local/world unit conversion is involved.
 import * as THREE from './three.module.0a3368c165.js';
-import { POSES } from './poses.b4b8e76dff.js';
+import { POSES } from './poses.1672d45b1b.js';
 import { deckTopY, deckHalfWidth, DECK } from './board.c11c09b4c1.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -380,7 +380,7 @@ export function buildRider(gltf, opts = {}) {
         const a = side === 'L' ? lThigh : rThigh, b = side === 'L' ? lShin : rShin;
         const L = H.distanceTo(ft[side].ank);
         legInfo[side] = { ext: +(L / (a + b)).toFixed(3) };
-        if (L > (a + b) * 0.985) { corr.add(ft[side].ank.clone().sub(H).normalize().multiplyScalar(L - (a + b) * 0.985)); bad++; }
+        if (L > (a + b) * 0.998) { corr.add(ft[side].ank.clone().sub(H).normalize().multiplyScalar(L - (a + b) * 0.998)); bad++; }
       }
       if (!bad) break;
       hipTarget.add(corr.divideScalar(bad));
